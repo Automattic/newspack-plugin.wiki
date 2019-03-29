@@ -31,7 +31,7 @@ sites:
       - dev.newspack.local
 ```
 
-Be sure to indent correctly as whitespaces matters in YAML files, and VVV prefers to indent using 2 spaces.
+Be sure to indent correctly as whitespaces matter in YAML files, and VVV prefers to indent using 2 spaces.
 
 After making changes to `vvv-custom.yml`, VVV always needs to be reprovisioned.
 If the VVV is not already up and running, you can run `vagrant up --provision`.
@@ -104,12 +104,12 @@ define( 'DB_PASSWORD', 'root' );
 
 #### Running the phpunit Tests
 
-From within VVV, edit the `.bash_profile` with your favorite editor:
+From within VVV, edit the `.bash_profile` (which is the VVV's equivalent part of the `.bashrc`) using your favorite editor:
 ```
 sudo vim ~/.bash_profile
 ```
 
-Add the following line at the end of the file:
+And add the following line at the end of the file:
 ```
 export WP_TESTS_DIR=/srv/www/newspack-dev/public_html/tests/phpunit/
 ```
@@ -122,7 +122,7 @@ phpunit
 
 ### Main Workflow
 
-To develop a new feature, plugin or theme, use a standard workflow:
+To develop a new feature, plugin or theme, use a standard GitHub workflow:
 * create a new feature branch
 * push the branch to origin
 * create a Pull Request
