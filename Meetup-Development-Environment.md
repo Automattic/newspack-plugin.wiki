@@ -1,17 +1,23 @@
 # Newspack Development Environment
 
-This is the initial environment setup to be used for [Newspack](#) development. It will be updated and refreshed soon.
+This is the initial environment setup to be used for [Newspack](https://newspack.blog/) development. It should be improved and refreshed often, especially in the initial stage.
 
 ## VVV setup
 
 ### Install VVV
 
-The basic instructions for installing VVV are in their [documentation](https://varyingvagrantvagrants.org/docs/en-US/installation/software-requirements/). Complete setup per their instructions before continuing below.
+The basic instructions for installing VVV are in their [documentation](https://varyingvagrantvagrants.org/docs/en-US/installation/software-requirements/). Complete the setup per their instructions before continuing below.
 
-### Create a New VVV Site
+### Using Existing VVV Sites
+
+The VVV comes bundled with the `wordpress-trunk` site (`vvv-custom.yml` file) which contains all the WP test dependencies. It is definitely a solid option to reconfigure this existing installation, and install Newspack on top of it. This makes PHP testing a bit simpler and avoids the need for some extra configuration.
+
+However, creating a new site might be more flexible (for example the `wordpress-trunk` might already be in use by another project), and the following instructions explain how to do just that.
+
+### Creating a New VVV Site
 
 Adding a new site is as simple as adding it under the sites section of `vvv-custom.yml`.
-If `vvv-custom.yml` does not exist, you can create it by copying `vvv-config.yml` to `vvv-custom.yml`.
+If the `vvv-custom.yml` file does not exist, you can create it by copying `vvv-config.yml` to `vvv-custom.yml`.
 
 Edit the `vvv-custom.yml` in the main VVV folder like this:
 ```
@@ -25,31 +31,34 @@ sites:
       - dev.newspack.local
 ```
 
-Be sure to indent correctly as whitespace matters in YAML files, VVV prefers to indent using 2 spaces.
+Be sure to indent correctly as whitespaces matters in YAML files, and VVV prefers to indent using 2 spaces.
 
 After making changes to `vvv-custom.yml`, VVV always needs to be reprovisioned.
-If the VVV is not already up and running, run `vagrant up --provision`.
-Otherwise run `vagrant reload --provision` to update VVV with the new site.
+If the VVV is not already up and running, you can run `vagrant up --provision`.
+Otherwise, run `vagrant reload --provision` to update VVV with the new site.
 
 ### DB Access
 
-To use the readily available phpMyAdmin that gets installed with VVV by default:
+#### phpMyAdmin
+To use the readily available phpMyAdmin which gets installed with VVV by default:
 * http://vvv.test/database-admin/
 * user: `root`
 * pass: `root`
 
-If using a custom DB client, you can either create a DB connection via an SSH tunnel, or use the "direct connection" functionality on port 3306 (created in new versions of VVV and has a simpler setup).
+#### Local DB client
 
-For a connection using a DB client via an SSH tunnel:
-* host: `192.168.50.4`
+If you're using a different DB client, you can either create a MariaDB/MySQL DB connection via an SSH tunnel, or use the "direct connection" functionality (on port 3306, created for new VVV versions) which and has a simpler setup.
+
+A DB connection via an SSH tunnel:
+* SSH host: `192.168.50.4`
 * SSH user: `vagrant`
 * SSH password: `vagrant` 
-* host: `127.0.0.1`
-* port: `3306`
-* user: `root`
-* pass: `root`
+* DB host: `127.0.0.1`
+* DB port: `3306`
+* DB user: `root`
+* DB pass: `root`
 
-To use the direct connection, create a MySQL/MariaDB connection with the following credentials, based on the default VVV configuration values:
+To use the direct connection, create a use the following credentials (based on the default VVV configuration values):
 * host: `192.168.50.4`
 * port: `3306`
 * user: `external`
@@ -57,20 +66,20 @@ To use the direct connection, create a MySQL/MariaDB connection with the followi
 
 ### VVV Dashboard and Docs
 
-To access the additional tools available by default in VVV visit [http://vvv.test](http://vvv.test).
+Additional tools are available in VVV at [http://vvv.test](http://vvv.test).
 
 ## Newspack Site Setup
 
 ### Plugin and Theme Installation
 
-In order to install the Newspack Plugin or the Newspack Theme, first SSH into the VVV with `vagrant ssh`.
+To install the Newspack Plugin or the Newspack Theme, first SSH into the VVV with `vagrant ssh`.
 
-To install and activate the plugin, run from inside the VVV:
+To install and activate the plugin, copy-paste and run from any location inside the VVV:
 ```
 cd /srv/www/newspack-dev/public_html/src/wp-content/plugins && git clone https://github.com/Automattic/newspack-plugin.git && cd /srv/www/newspack-dev/public_html/src/wp-content/plugins/newspack-plugin && composer install && npm install && wp plugin activate newspack-plugin
 ```
 
-To install and activate the theme, run from inside the VVV:
+To install and activate the theme:
 ```
 cd /srv/www/newspack-dev/public_html/src/wp-content/themes && git clone https://github.com/Automattic/newspack-theme.git && cd /srv/www/newspack-dev/public_html/src/wp-content/themes/newspack-theme && composer install && npm install && wp theme activate newspack-theme
 ```
@@ -79,7 +88,7 @@ cd /srv/www/newspack-dev/public_html/src/wp-content/themes && git clone https://
 
 #### Setting up PHP Tests
 
-The tests environment should be set up only once for the site. VVV gets set up with PHPUnit by default. If the new Newspack site was created as described in the instructions above, it was provisioned with the test environment necessary to run the phpunit configuration, with just a little bit of configuration.
+This part of the setup should be done once.
 
 * create the `wp-tests-config.php` file:
 ```
@@ -95,10 +104,20 @@ define( 'DB_PASSWORD', 'root' );
 
 #### Running the phpunit Tests
 
-Run the tests:
+From within VVV, edit the `.bash_profile` with your favorite editor:
+```
+sudo vim ~/.bash_profile
+```
+
+Add the following line at the end of the file:
+```
+export WP_TESTS_DIR=/srv/www/newspack-dev/public_html/tests/phpunit/
+```
+
+To execute the plugin tests run:
 ```
 cd /srv/www/newspack-dev/public_html/src/wp-content/plugins/newspack-plugin/
-export WP_TESTS_DIR=/srv/www/newspack-dev/public_html/tests/phpunit/ && phpunit -c phpunit.xml
+phpunit
 ```
 
 ### Main Workflow
@@ -130,4 +149,3 @@ TODO, in progress
 * shared dev server instances
 * simplify - running tests
 * simplify - provisioning scripts
-
