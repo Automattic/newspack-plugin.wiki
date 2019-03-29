@@ -76,13 +76,15 @@ To install the Newspack Plugin or the Newspack Theme, first SSH into the VVV wit
 
 To install and activate the plugin, copy-paste and run from any location inside the VVV:
 ```
-cd /srv/www/newspack-dev/public_html/src/wp-content/plugins && git clone https://github.com/Automattic/newspack-plugin.git && cd /srv/www/newspack-dev/public_html/src/wp-content/plugins/newspack-plugin && composer install && npm install && wp plugin activate newspack-plugin
+cd /srv/www/newspack-dev/public_html/build/wp-content/plugins && git clone https://github.com/Automattic/newspack-plugin.git && cd /srv/www/newspack-dev/public_html/build/wp-content/plugins/newspack-plugin && composer install && npm install && cd /srv/www/newspack-dev && wp plugin activate newspack-plugin
 ```
 
 To install and activate the theme:
 ```
-cd /srv/www/newspack-dev/public_html/src/wp-content/themes && git clone https://github.com/Automattic/newspack-theme.git && cd /srv/www/newspack-dev/public_html/src/wp-content/themes/newspack-theme && composer install && npm install && wp theme activate newspack-theme
+cd /srv/www/newspack-dev/public_html/build/wp-content/themes && git clone https://github.com/Automattic/newspack-theme.git && cd /srv/www/newspack-dev/public_html/build/wp-content/themes/newspack-theme && composer install && npm install && cd /srv/www/newspack-dev && wp theme activate newspack-theme
 ```
+
+Next, feel free to test the site at http://dev.newspack.local
 
 ### PHP Tests
 
@@ -108,7 +110,7 @@ define( 'DB_PASSWORD', 'root' );
 
 #### Setup PHP Tests
 
-From within VVV, edit the `.bash_profile` (which is the VVV's equivalent part of the `.bashrc`) using your favorite editor:
+From within VVV, edit the `.bash_profile` (a VVV's equivalent part of the `.bashrc`) using your favorite editor:
 ```
 sudo vim ~/.bash_profile
 ```
@@ -126,7 +128,7 @@ source ~/.bash_profile
 
 To execute the plugin's tests run:
 ```
-cd /srv/www/newspack-dev/public_html/src/wp-content/plugins/newspack-plugin/
+cd /srv/www/newspack-dev/public_html/build/wp-content/plugins/newspack-plugin/
 phpunit
 ```
 
