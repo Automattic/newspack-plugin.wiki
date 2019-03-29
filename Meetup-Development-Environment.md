@@ -123,18 +123,18 @@ phpunit
 ### Main Workflow
 
 To develop a new feature, plugin or theme, use a standard workflow:
-* create new feature branch
+* create a new feature branch
 * push the branch to origin
 * create a Pull Request
-* pass code review
-* merge branch to master
+* pass the code review
+* merge the feature branch to master
 * delete the feature branch
 
 ## Use Cases
 
 ### Building a New Plugin
 
-Creating a custom plugin for Newspack required creating a new repository in GitHub first. Once the new plugin repository is available, it is to be cloned following the same steps as described under "Plugin and Theme Installation".
+Creating a custom plugin for Newspack requires first creating a new GitHub repository. Once the new repository is available, it is to be cloned by following the same steps as described under "Plugin and Theme Installation" above.
 
 ### Importing Individual Publishers' Sites From Dumps
 TODO, in progress
