@@ -147,5 +147,4 @@ TODO, in progress
 
 # Next steps
 * shared dev server instances
-* simplify - running tests
 * simplify - provisioning scripts
