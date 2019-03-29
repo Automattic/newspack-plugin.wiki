@@ -86,35 +86,45 @@ cd /srv/www/newspack-dev/public_html/src/wp-content/themes && git clone https://
 
 ### PHP Tests
 
-#### Setting up PHP Tests
+#### Setup PHP Tests
 
 This part of the setup should be done once.
 
-* create the `wp-tests-config.php` file:
+Create the `wp-tests-config.php` file:
 ```
-cp /srv/www/wordpress-trunk/public_html/wp-tests-config-sample.php /srv/www/newspack-dev/public_html/wp-tests-config.php
+cp /srv/www/newspack-dev/public_html/wp-tests-config-sample.php /srv/www/newspack-dev/public_html/wp-tests-config.php
 ```
 
-* update the DB credentials, `vim /srv/www/newspack-dev/public_html/wp-tests-config.php`:
+Now update the DB credentials:
+```
+vim /srv/www/newspack-dev/public_html/wp-tests-config.php
+```
+by changing these lines:
 ```
 define( 'DB_NAME', 'newspackdev' );
 define( 'DB_USER', 'root' );
 define( 'DB_PASSWORD', 'root' );
 ```
 
-#### Running the phpunit Tests
+#### Setup PHP Tests
 
 From within VVV, edit the `.bash_profile` (which is the VVV's equivalent part of the `.bashrc`) using your favorite editor:
 ```
 sudo vim ~/.bash_profile
 ```
-
 And add the following line at the end of the file:
 ```
 export WP_TESTS_DIR=/srv/www/newspack-dev/public_html/tests/phpunit/
 ```
 
-To execute the plugin tests run:
+Now either log out, then ssh back into VVV, or reload the file:
+```
+source ~/.bash_profile
+```
+
+#### Running Plugin Tests
+
+To execute the plugin's tests run:
 ```
 cd /srv/www/newspack-dev/public_html/src/wp-content/plugins/newspack-plugin/
 phpunit
