@@ -95,7 +95,7 @@ This part of the setup should be done once.
 cp /srv/www/wordpress-trunk/public_html/wp-tests-config-sample.php /srv/www/newspack-dev/public_html/wp-tests-config.php
 ```
 
-* update the DB credentials, `vim wp-tests-config.php`:
+* update the DB credentials, `vim /srv/www/newspack-dev/public_html/wp-tests-config.php`:
 ```
 define( 'DB_NAME', 'newspackdev' );
 define( 'DB_USER', 'root' );
