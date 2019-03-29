@@ -66,7 +66,7 @@ To use the direct connection, create a use the following credentials (based on t
 
 ### VVV Dashboard and Docs
 
-Additional tools are available in VVV at [http://vvv.test](http://vvv.test).
+Additional tools are available in VVV at [http://vvv.test](http://vvv.test): phpMyAdmin, phpMemcachedAdmin, Opcache Status, MailHog, Webgrind, PHP Info, PHP Status.
 
 ## Newspack Site Setup
 
