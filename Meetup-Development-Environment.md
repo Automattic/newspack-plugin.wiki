@@ -28,7 +28,7 @@ sites:
   newspack-dev:
     repo: https://github.com/Varying-Vagrant-Vagrants/custom-site-template-develop.git
     hosts:
-      - dev.newspack.local
+      - dev.newspack.test
 ```
 
 Be sure to indent correctly as whitespaces matter in YAML files, and VVV prefers to indent using 2 spaces.
@@ -84,7 +84,7 @@ To install and activate the theme:
 cd /srv/www/newspack-dev/public_html/build/wp-content/themes && git clone https://github.com/Automattic/newspack-theme.git && cd /srv/www/newspack-dev/public_html/build/wp-content/themes/newspack-theme && composer install && npm install && cd /srv/www/newspack-dev && wp theme activate newspack-theme
 ```
 
-Next, feel free to test the site at http://dev.newspack.local
+Next, feel free to test the site at http://dev.newspack.test
 
 ### PHP Tests
 
