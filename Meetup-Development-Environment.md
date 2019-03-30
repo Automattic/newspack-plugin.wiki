@@ -126,7 +126,7 @@ source ~/.bash_profile
 
 #### Running Plugin Tests
 
-To execute the plugin's tests run:
+To execute the plugin's tests run these two commands:
 ```
 cd /srv/www/newspack-dev/public_html/build/wp-content/plugins/newspack-plugin/
 phpunit
